@@ -46,7 +46,7 @@
     deviceModelKey = deviceModel;
   }
   NSString* iOSVersion = [UIDevice currentDevice].systemVersion;
-  NSString *info = [NSString stringWithFormat:@"%@, iOS %@\n PowerApp %@", deviceModelKey, iOSVersion, appVersion];
+  NSString *info = [NSString stringWithFormat:@"%@，iOS %@\n PowerApp %@", deviceModelKey, iOSVersion, appVersion];
   NSString *appVersionString = [NSString stringWithFormat:@"%@", appVersion];
   NSString *versionString = [NSString stringWithFormat:@"%@", iOSVersion];
   NSString *deviceString = [NSString stringWithFormat:@"%@", deviceModelKey];
@@ -59,7 +59,7 @@
   } else if ([req isEqualToString:@"dev"]) {
     return deviceString;
   } else {
-    return @"Nice try buddy";
+    return @"想得美";
   }
 }
 
@@ -210,20 +210,20 @@
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
   switch (section) {
     case 0:
-      return @"Settings";
+      return @"设置";
       break;
     case 1:
-      return @"Information";
+      return @"信息";
       break;
     case 2:
       if (@available(iOS 10.3, *)) {
-        return @"App Icon";
+        return @"应用图标";
       }
-      return @"Developer";
+      return @"开发者";
       break;
     case 3:
       if (@available(iOS 10.3, *)) {
-        return @"Developer";
+        return @"开发者";
       }
       return nil;
     default:
@@ -238,11 +238,11 @@
       if (@available(iOS 10.3, *)) {
         return nil;
       }
-      return @"Copyright \u00A9 Dave1482";
+      return @"版权所有 © Dave1482";
       break;
     case 3:
       if (@available(iOS 10.3, *)) {
-        return @"Copyright \u00A9 Dave1482";
+        return @"版权所有 © Dave1482";
       }
       return nil;
     default:
@@ -349,7 +349,7 @@
   }
   if (indexPath.section == 0) {
     if ( indexPath.row == 0 ){
-        cell.textLabel.text = @"Respring Mode";
+        cell.textLabel.text = @"注销方式";
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
         cell.textLabel.textAlignment = NSTextAlignmentCenter;
@@ -367,13 +367,13 @@
         [borderSwitchControl addTarget:self action:@selector(borderSwitchControlSelected) forControlEvents:UIControlEventValueChanged];
         return cell;
     } else if ( indexPath.row == 2 ){
-        cell.textLabel.text = @"Button Border Thickness";
+        cell.textLabel.text = @"按钮边框粗细";
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
         cell.textLabel.textAlignment = NSTextAlignmentCenter;
         return cell;
     } else if ( indexPath.row == 3 ){
-        borderSwitchControl = [[UISegmentedControl alloc] initWithItems:@[@"None", @"Thin", @"Thick", @"THICC"]];
+        borderSwitchControl = [[UISegmentedControl alloc] initWithItems:@[@"无", @"细", @"粗", @"超粗"]];
         [cell.contentView addSubview:borderSwitchControl];
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
@@ -383,13 +383,13 @@
         [borderSwitchControl addTarget:self action:@selector(borderSwitchControlSelected) forControlEvents:UIControlEventValueChanged];
         return cell;
     } else if ( indexPath.row == 4 ){
-        cell.textLabel.text = @"Quick Action Reboot Mode";
+        cell.textLabel.text = @"快速操作重启方式";
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
         cell.textLabel.textAlignment = NSTextAlignmentCenter;
         return cell;
     } else if ( indexPath.row == 5 ){
-        rebootSwitchControl = [[UISegmentedControl alloc] initWithItems:@[@"Full", @"Soft"]];
+        rebootSwitchControl = [[UISegmentedControl alloc] initWithItems:@[@"完整重启", @"软重启"]];
         [cell.contentView addSubview:rebootSwitchControl];
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
@@ -400,20 +400,20 @@
         return cell;
     } else if ( indexPath.row == 6) {
       if(@available (iOS 13, *)){
-        cell.textLabel.text = @"Theme";
+        cell.textLabel.text = @"主题";
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
         cell.textLabel.textAlignment = NSTextAlignmentCenter;
         return cell;
       } else {
-        cell.textLabel.text = @"Light Theme";
+        cell.textLabel.text = @"浅色主题";
         cell.accessoryView = lightSwitch;
         [lightSwitch addTarget:self action:@selector(lightSwitchSwitched) forControlEvents:UIControlEventValueChanged];
         return cell;
       }
     } else if ( indexPath.row == 7) {
       if(@available (iOS 13, *)){
-        lightControl = [[UISegmentedControl alloc] initWithItems:@[@"Light", @"Dark", @"Auto"]];
+        lightControl = [[UISegmentedControl alloc] initWithItems:@[@"浅色", @"深色", @"自动"]];
         [cell.contentView addSubview:lightControl];
         cell.backgroundColor = [UIColor clearColor];
         cell.separatorInset = UIEdgeInsetsMake(0.0f, 0.0f, 0.0f, CGFLOAT_MAX);
@@ -422,14 +422,14 @@
         lightControl.selectedSegmentIndex = [[NSUserDefaults standardUserDefaults] integerForKey:@"lightControl"];
         [lightControl addTarget:self action:@selector(lightControlSelected) forControlEvents:UIControlEventValueChanged];
         return cell;
-      } else {cell.textLabel.text = @"Alerts";
+      } else {cell.textLabel.text = @"警告提示";
           cell.accessoryView = alertSwitch;
           [alertSwitch addTarget:self action:@selector(alertSwitchSwitched) forControlEvents:UIControlEventValueChanged];
           return cell;
       }
     } if(@available (iOS 13, *)){
         if ( indexPath.row == 8){
-        cell.textLabel.text = @"Alerts";
+        cell.textLabel.text = @"警告提示";
         cell.accessoryView = alertSwitch;
         [alertSwitch addTarget:self action:@selector(alertSwitchSwitched) forControlEvents:UIControlEventValueChanged];
         return cell;
@@ -440,21 +440,21 @@
       label = [[UILabel alloc] init];
       label.text = [self informationOf:@"app"];
       [label sizeToFit];
-      cell.textLabel.text = @"App Version:";
+      cell.textLabel.text = @"应用版本:";
       cell.accessoryView = label;
       return cell;
     } else if ( indexPath.row == 1) {
       label = [[UILabel alloc] init];
       label.text = [self informationOf:@"ios"];
       [label sizeToFit];
-      cell.textLabel.text = @"iOS Version:";
+      cell.textLabel.text = @"iOS 版本:";
       cell.accessoryView = label;
       return cell;
     } else if ( indexPath.row == 2) {
       label = [[UILabel alloc] init];
       label.text = [self informationOf:@"dev"];
       [label sizeToFit];
-      cell.textLabel.text = @"Device Model:";
+      cell.textLabel.text = @"设备型号:";
       cell.accessoryView = label;
       return cell;
     }
@@ -462,7 +462,7 @@
     if ( @available(iOS 10.3, *)){
       if ( indexPath.row == 0 ){
         iconCell.imageView.image = [UIImage imageNamed:@"insetIcon60x60"];
-        iconCell.textLabel.text = @"Default";
+        iconCell.textLabel.text = @"默认";
         if(indexPath.row == selectedCell) {
           iconCell.accessoryType = UITableViewCellAccessoryCheckmark;
         } else {
@@ -471,7 +471,7 @@
         return iconCell;
       } else if ( indexPath.row == 1 ){
         iconCell.imageView.image = [UIImage imageNamed:@"AltIcons/outsetIcon-60"];
-        iconCell.textLabel.text = @"Gray";
+        iconCell.textLabel.text = @"灰色";
         if(indexPath.row == selectedCell) {
           iconCell.accessoryType = UITableViewCellAccessoryCheckmark;
         } else {
@@ -480,7 +480,7 @@
         return iconCell;
       } else if ( indexPath.row == 2 ){
         iconCell.imageView.image = [UIImage imageNamed:@"AltIcons/originalIcon-60"];
-        iconCell.textLabel.text = @"Original";
+        iconCell.textLabel.text = @"原始";
         if(indexPath.row == selectedCell) {
           iconCell.accessoryType = UITableViewCellAccessoryCheckmark;
         } else {
@@ -489,7 +489,7 @@
         return iconCell;
       } else if ( indexPath.row == 3 ){
         iconCell.imageView.image = [UIImage imageNamed:@"AltIcons/blueIcon-60"];
-        iconCell.textLabel.text = @"Blue";
+        iconCell.textLabel.text = @"蓝色";
         if(indexPath.row == selectedCell) {
           iconCell.accessoryType = UITableViewCellAccessoryCheckmark;
         } else {
@@ -498,7 +498,7 @@
         return iconCell;
       } else if ( indexPath.row == 4 ){
         iconCell.imageView.image = [UIImage imageNamed:@"AltIcons/whiteIcon-60"];
-        iconCell.textLabel.text = @"Light (by @project11x)";
+        iconCell.textLabel.text = @"浅色（@project11x 制作）";
         if(indexPath.row == selectedCell) {
           iconCell.accessoryType = UITableViewCellAccessoryCheckmark;
         } else {
@@ -526,14 +526,14 @@
         cell.imageView.image = webIcon;
         cell.imageView.layer.cornerRadius = 6.0f;
         cell.imageView.layer.masksToBounds = YES;
-        cell.textLabel.text = @"Project Page";
+        cell.textLabel.text = @"项目主页";
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         return cell;
       } else if ( indexPath.row == 4) {
         cell.imageView.image = repoIcon;
         cell.imageView.layer.cornerRadius = 6.0f;
         cell.imageView.layer.masksToBounds = YES;
-        cell.textLabel.text = @"Repo";
+        cell.textLabel.text = @"软件源";
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         return cell;
       }
@@ -559,14 +559,14 @@
         cell.imageView.image = webIcon;
         cell.imageView.layer.cornerRadius = 6.0f;
         cell.imageView.layer.masksToBounds = YES;
-        cell.textLabel.text = @"Project Page";
+        cell.textLabel.text = @"项目主页";
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         return cell;
       } else if ( indexPath.row == 4) {
         cell.imageView.image = repoIcon;
         cell.imageView.layer.cornerRadius = 6.0f;
         cell.imageView.layer.masksToBounds = YES;
-        cell.textLabel.text = @"Repo";
+        cell.textLabel.text = @"软件源";
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         return cell;
       }
@@ -630,16 +630,16 @@
       [[NSFileManager defaultManager] fileExistsAtPath:@"/taurine/jailbreakd.plist"] ||
       [[NSFileManager defaultManager] fileExistsAtPath:@"/chimera/jailbreakd.plist"]
       ){
-        info = @"\nPLEASE READ!!\n\nTo show this information again, press the top right button in either Settings or Changelog\n\nReboot:\nFully reboots your device\n\nShutdown:\nFully powers off your device\n\nSoft Reboot (not available on old\nversions of Chimera or Odyssey):\nReboots everything but the kernel and should preserve the jailbreak\n\nldRun (only on old versions of Chimera and Odyssey):\nResprings with \"ldrestart\"\n\nSafe Mode:\nResprings into safe mode if MobileSubstrate is installed\n\nNon-Substrate Mode (Only for MobileSubstrate):\nIf not in safe mode, your device will respring into safe mode.\nIf the device is already in safe mode, it will respring into Non-MobileSubstrate Mode.\n\nRefresh Cache:\nReloads the home screen with \"uicache\"\n\nMore information in the Developer section of the Settings page";
+        info = @"\n请仔细阅读！\n\n要再次查看本信息，请按设置页或更新日志页右上角的按钮。\n\n重启：\n完全重启设备\n\n关机：\n完全关闭设备电源\n\n软重启（旧版 Chimera 或 Odyssey 上不可用）：\n重启内核以外的所有内容，通常能保留越狱\n\nldRun（仅旧版 Chimera 和 Odyssey）：\n以 \"ldrestart\" 方式注销\n\n安全模式：\n如果装有 MobileSubstrate，则以安全模式注销\n\n非 Substrate 模式（仅限 MobileSubstrate）：\n若当前不在安全模式，设备将以安全模式注销；若已在安全模式，则注销进入非 MobileSubstrate 模式。\n\n刷新缓存：\n用 \"uicache\" 重新加载主屏幕\n\n更多信息见设置页的\"开发者\"分区";
   } else {
     if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/lib/libsubstitute.dylib"]){
-      info = @"\nPLEASE READ!!\n\nTo show this information again, press the top right button in either Settings or Changelog\n\nReboot:\nFully reboots your device\n\nShutdown:\nFully powers off your device\n\nSoft Reboot (not available on old\nversions of Chimera or Odyssey):\nReboots everything but the kernel and should preserve the jailbreak\n\nldRun (only on old versions of Chimera and Odyssey):\nResprings with \"ldrestart\"\n\nSafe Mode:\nResprings into safe mode if MobileSubstrate is installed\n\nNon-Substrate Mode (Only for MobileSubstrate):\nIf not in safe mode, your device will respring into safe mode.\nIf the device is already in safe mode, it will respring into Non-MobileSubstrate Mode.\n\nRefresh Cache:\nReloads the home screen with \"uicache\"\n\nMore information in the Developer section of the Settings page";
+      info = @"\n请仔细阅读！\n\n要再次查看本信息，请按设置页或更新日志页右上角的按钮。\n\n重启：\n完全重启设备\n\n关机：\n完全关闭设备电源\n\n软重启（旧版 Chimera 或 Odyssey 上不可用）：\n重启内核以外的所有内容，通常能保留越狱\n\nldRun（仅旧版 Chimera 和 Odyssey）：\n以 \"ldrestart\" 方式注销\n\n安全模式：\n如果装有 MobileSubstrate，则以安全模式注销\n\n非 Substrate 模式（仅限 MobileSubstrate）：\n若当前不在安全模式，设备将以安全模式注销；若已在安全模式，则注销进入非 MobileSubstrate 模式。\n\n刷新缓存：\n用 \"uicache\" 重新加载主屏幕\n\n更多信息见设置页的\"开发者\"分区";
     } else {
-      info = @"\nPLEASE READ!!\n\nTo show this again, press the top right button in Settings or Changelog\n\nReboot:\nFully reboots your device\n\nShutdown:\nFully powers off your device\n\nSoft Reboot (not available on old\nversions of Chimera or Odyssey):\nReboots everything but the kernel and should preserve the jailbreak\n\nldRun (only on Chimera and Odyssey):\nResprings with \"ldrestart\"\n\nSubstrate Safe Mode:\nResprings into safe mode if MobileSubstrate is installed, or the device will just respring.\n\nSubstitute Safe Mode: Resprings into Safe Mode\n\nRefresh Cache:\nReloads the home screen with \"uicache\"\n\nExit PowerApp:\nCloses PowerApp\n\nMore information in the Developer section in Settings";
+      info = @"\n请仔细阅读！\n\n要再次查看本信息，请按设置页或更新日志页右上角的按钮。\n\n重启：\n完全重启设备\n\n关机：\n完全关闭设备电源\n\n软重启（旧版 Chimera 或 Odyssey 上不可用）：\n重启内核以外的所有内容，通常能保留越狱\n\nldRun（仅限 Chimera 和 Odyssey）：\n以 \"ldrestart\" 方式注销\n\nSubstrate 安全模式：\n如果装有 MobileSubstrate，则以安全模式注销，否则只是普通注销。\n\nSubstitute 安全模式：以安全模式注销\n\n刷新缓存：\n用 \"uicache\" 重新加载主屏幕\n\n退出 PowerApp：\n关闭 PowerApp\n\n更多信息见设置页的\"开发者\"分区";
     }
   }
-  devAlert = [UIAlertController alertControllerWithTitle:@"App Information" message:info preferredStyle:UIAlertControllerStyleAlert];
-  UIAlertAction *doneDevBtn = [UIAlertAction actionWithTitle:@"Done" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+  devAlert = [UIAlertController alertControllerWithTitle:@"应用信息" message:info preferredStyle:UIAlertControllerStyleAlert];
+  UIAlertAction *doneDevBtn = [UIAlertAction actionWithTitle:@"完成" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
   [devAlert addAction:doneDevBtn];
   [self presentViewController:devAlert animated:YES completion:nil];
 }

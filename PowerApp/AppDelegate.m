@@ -7,6 +7,8 @@
 //
 
 #import "AppDelegate.h"
+#import "UIBuilder.h"
+#import "ViewController.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <spawn.h>
@@ -136,7 +138,29 @@ void run_action(char *cmd)
   return nahhh;
 }
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  // 设备上没有 actool/ibtool，storyboard 界面改为代码构建（与原版 Main.storyboard 布局一致）。
+  [self setupInterface];
   return YES;
+}
+
+// 按原 Main.storyboard 重写：三个界面，主界面为初始界面，设置/更新日志以全屏模态呈现。
+- (void)setupInterface {
+  UINavigationController *mainNav = [UIBuilder mainViewController];
+  mainNav.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+  UINavigationController *settingsNav = [UIBuilder settingsViewController];
+  settingsNav.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+  settingsNav.modalPresentationStyle = UIModalPresentationFullScreen;
+  UINavigationController *changelogNav = [UIBuilder changelogViewController];
+  changelogNav.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
+  changelogNav.modalPresentationStyle = UIModalPresentationFullScreen;
+
+  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+  self.window.rootViewController = mainNav;
+  [self.window makeKeyAndVisible];
+
+  ViewController *main = (ViewController *)mainNav.topViewController;
+  main.settingsViewController = settingsNav;
+  main.changelogViewController = changelogNav;
 }
 
 - (void)application:(UIApplication *)application performActionForShortcutItem:(UIApplicationShortcutItem *)shortcutItem completionHandler:(void (^)(BOOL succeeded))completionHandler API_AVAILABLE(ios(9)){

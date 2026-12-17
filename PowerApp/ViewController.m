@@ -84,7 +84,7 @@ char *ldRunChar;
       [[NSFileManager defaultManager] fileExistsAtPath:@"/taurine/jailbreakd.plist"] ||
       [[NSFileManager defaultManager] fileExistsAtPath:@"/chimera/jailbreakd.plist"]
       ){
-    [softRebootButton setTitle:@"Soft\nReboot" forState:UIControlStateNormal];
+    [softRebootButton setTitle:@"软重启" forState:UIControlStateNormal];
   } else {
     if ([[NSFileManager defaultManager] fileExistsAtPath:@"/.installed_odyssey"] ||
         [[NSFileManager defaultManager] fileExistsAtPath:[NSString stringWithFormat:@"/etc/%@", jbItem]] ||
@@ -92,44 +92,16 @@ char *ldRunChar;
         ){
           [softRebootButton setTitle:@"ldRun" forState:UIControlStateNormal];
         } else {
-          [softRebootButton setTitle:@"Soft\nReboot" forState:UIControlStateNormal];
+          [softRebootButton setTitle:@"软重启" forState:UIControlStateNormal];
         }
   }
   
-  [nonButton setTitle:@"Non-Substrate\nMode" forState:UIControlStateNormal];
-  [uicButton setTitle:@"Refresh\nCache" forState:UIControlStateNormal];
-  [exitButton setTitle:@"Exit\nPowerApp" forState:UIControlStateNormal];
+  [nonButton setTitle:@"非\nSubstrate 模式" forState:UIControlStateNormal];
+  [uicButton setTitle:@"刷新\n缓存" forState:UIControlStateNormal];
+  [exitButton setTitle:@"退出\nPowerApp" forState:UIControlStateNormal];
   if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/lib/libsubstitute.dylib"]){
-    [safeButton setTitle:@"Substrate\nSafe Mode" forState:UIControlStateNormal];
-    [nonButton setTitle:@"Substitute\nSafe Mode" forState:UIControlStateNormal];
-  }
-  NSString *amIBeta = [NSString stringWithFormat:@"%@", [NSBundle mainBundle].infoDictionary[@"CFBundleVersion"]];
-  NSString *versionURL;
-  NSString *keyString;
-  if ([amIBeta containsString:@"beta"]){
-    versionURL = @"https://github.dave1482.com/PowerApp/betaVersion";
-    keyString = @"CFBundleVersion";
-  } else {
-    versionURL = @"https://github.dave1482.com/PowerApp/version";
-    keyString = @"CFBundleShortVersionString";
-  }
-  NSUserDefaults *prefs = [NSUserDefaults standardUserDefaults];
-  if([prefs objectForKey:@"didFirstLaunch"] && [prefs boolForKey:@"didFirstLaunch"] == YES) {
-    NSURLRequest *theRequest=[NSURLRequest requestWithURL:[NSURL URLWithString:versionURL]
-                          cachePolicy:NSURLRequestReloadIgnoringCacheData
-                        timeoutInterval:10.0];
-    NSURLSession *session = [NSURLSession sharedSession];
-    
-    NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:theRequest completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-      self->receivedDataString =  [[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] stringByTrimmingCharactersInSet:[NSCharacterSet newlineCharacterSet]];
-      self->keyInfo = [[NSBundle mainBundle].infoDictionary[keyString] stringByTrimmingCharactersInSet:[NSCharacterSet newlineCharacterSet]];
-      [self updateCheckWithKeyInfo:self->keyInfo];
-    }];
-    [dataTask resume];
-  } else {
-    [prefs setBool:YES forKey:@"didFirstLaunch"];
-    [prefs synchronize];
-    [self showInfo];
+    [safeButton setTitle:@"Substrate\n安全模式" forState:UIControlStateNormal];
+    [nonButton setTitle:@"Substitute\n安全模式" forState:UIControlStateNormal];
   }
   [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(colorMe) name:NSUserDefaultsDidChangeNotification object:nil];
 }
@@ -171,55 +143,23 @@ void run_cmd(char *cmd)
   }
 }
 
-- (void)showInfo {
-    NSString *info;
-    if ([[NSFileManager defaultManager] fileExistsAtPath:@"/odyssey/jailbreakd.plist"] ||
-        [[NSFileManager defaultManager] fileExistsAtPath:@"/taurine/jailbreakd.plist"] ||
-        [[NSFileManager defaultManager] fileExistsAtPath:@"/chimera/jailbreakd.plist"]
-        ){
-          info = @"\nPLEASE READ!!\n\nTo show this information again, press the top right button in either Settings or Changelog\n\nReboot:\nFully reboots your device\n\nShutdown:\nFully powers off your device\n\nSoft Reboot (not available on old\nversions of Chimera or Odyssey):\nReboots everything but the kernel and should preserve the jailbreak\n\nldRun (only on old versions of Chimera and Odyssey):\nResprings with \"ldrestart\"\n\nSafe Mode:\nResprings into safe mode if MobileSubstrate is installed\n\nNon-Substrate Mode (Only for MobileSubstrate):\nIf not in safe mode, your device will respring into safe mode.\nIf the device is already in safe mode, it will respring into Non-MobileSubstrate Mode.\n\nRefresh Cache:\nReloads the home screen with \"uicache\"\n\nMore information in the Developer section of the Settings page";
-    } else {
-      if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/lib/libsubstitute.dylib"]){
-        info = @"\nPLEASE READ!!\n\nTo show this information again, press the top right button in either Settings or Changelog\n\nReboot:\nFully reboots your device\n\nShutdown:\nFully powers off your device\n\nSoft Reboot (not available on old\nversions of Chimera or Odyssey):\nReboots everything but the kernel and should preserve the jailbreak\n\nldRun (only on old versions of Chimera and Odyssey):\nResprings with \"ldrestart\"\n\nSafe Mode:\nResprings into safe mode if MobileSubstrate is installed\n\nNon-Substrate Mode (Only for MobileSubstrate):\nIf not in safe mode, your device will respring into safe mode.\nIf the device is already in safe mode, it will respring into Non-MobileSubstrate Mode.\n\nRefresh Cache:\nReloads the home screen with \"uicache\"\n\nMore information in the Developer section of the Settings page";
-      } else {
-        info = @"\nPLEASE READ!!\n\nTo show this again, press the top right button in Settings or Changelog\n\nReboot:\nFully reboots your device\n\nShutdown:\nFully powers off your device\n\nSoft Reboot (not available on old\nversions of Chimera or Odyssey):\nReboots everything but the kernel and should preserve the jailbreak\n\nldRun (only on Chimera and Odyssey):\nResprings with \"ldrestart\"\n\nSubstrate Safe Mode:\nResprings into safe mode if MobileSubstrate is installed, or the device will just respring.\n\nSubstitute Safe Mode: Resprings into Safe Mode\n\nRefresh Cache:\nReloads the home screen with \"uicache\"\n\nExit PowerApp:\nCloses PowerApp\n\nMore information in the Developer section in Settings";
-      }
-    }
-    UIAlertController *infoAlert = [UIAlertController alertControllerWithTitle:@"Thank You For Using\nPowerApp!" message:info preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *doneDevBtn = [UIAlertAction actionWithTitle:@"Done" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
-        NSString *amIBeta = [NSString stringWithFormat:@"%@", [NSBundle mainBundle].infoDictionary[@"CFBundleVersion"]];
-        NSString *versionURL;
-        NSString *keyString;
-        if ([amIBeta containsString:@"beta"]){
-          versionURL = @"https://github.dave1482.com/PowerApp/betaVersion";
-          keyString = @"CFBundleVersion";
-        } else {
-          versionURL = @"https://github.dave1482.com/PowerApp/version";
-          keyString = @"CFBundleShortVersionString";
-        }
-        NSURLRequest *theRequest=[NSURLRequest requestWithURL:[NSURL URLWithString:versionURL]
-                              cachePolicy:NSURLRequestReloadIgnoringCacheData
-                            timeoutInterval:10.0];
-        NSURLSession *session = [NSURLSession sharedSession];
-        
-        NSURLSessionDataTask *dataTask = [session dataTaskWithRequest:theRequest completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-          self->receivedDataString =  [[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] stringByTrimmingCharactersInSet:[NSCharacterSet newlineCharacterSet]];
-          self->keyInfo = [[NSBundle mainBundle].infoDictionary[keyString] stringByTrimmingCharactersInSet:[NSCharacterSet newlineCharacterSet]];
-          [self updateCheckWithKeyInfo:self->keyInfo];
-        }];
-        [dataTask resume];
-      }];
-    [infoAlert addAction:doneDevBtn];
-  dispatch_async(dispatch_get_main_queue(), ^{
-    [self presentViewController:infoAlert animated:YES completion:nil];
-  });
+- (IBAction)changelogButtonPressed {
+  if (self.changelogViewController) {
+    [self presentViewController:self.changelogViewController animated:YES completion:nil];
+  }
+}
+
+- (IBAction)settingsButtonPressed {
+  if (self.settingsViewController) {
+    [self presentViewController:self.settingsViewController animated:YES completion:nil];
+  }
 }
 
 - (IBAction)rebootButtonPressed {
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
-    UIAlertController *alertRebootBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will REBOOT your device.\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *noRebootBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesRebootBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alertRebootBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"即将重启设备。\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction *noRebootBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesRebootBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       setuid(0);
       setgid(0);
       run_cmd("kill 1");
@@ -238,9 +178,9 @@ void run_cmd(char *cmd)
 
 - (IBAction)shutdownButtonPressed {
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
-    UIAlertController *alertShutdownBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will SHUTDOWN your device.\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *noShutdownBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesShutdownBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alertShutdownBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"即将关机。\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction *noShutdownBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesShutdownBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       setuid(0);
       setgid(0);
       run_cmd("halt");
@@ -260,9 +200,9 @@ void run_cmd(char *cmd)
   if ([softRebootButton.titleLabel.text isEqualToString:@"ldRun"]){
     if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
       if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/bin/ldRun"]){
-        UIAlertController *alertRespringBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will run ldRun to ldrestart your device. This will stop all apps!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-        UIAlertAction *noRespringBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-        UIAlertAction *yesRespringBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+        UIAlertController *alertRespringBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"将运行 ldRun 执行 ldrestart。这会关闭所有应用！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertAction *noRespringBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+        UIAlertAction *yesRespringBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
           setuid(0);
           setgid(0);
           run_cmd("ldRun");
@@ -272,7 +212,7 @@ void run_cmd(char *cmd)
         [self presentViewController:alertRespringBtn1 animated:YES completion:nil];
       } else {
         NSFileManager *fileManager = [NSFileManager defaultManager];
-        UIAlertController *alertMissingLD = [UIAlertController alertControllerWithTitle:@"Unable to ldrestart" message:@"Your device is missing the \"ldRun\" package (com.midnightchips.ldrun) to run \"ldrestart\" successfully.\n\nRespring with \"killall\" or open a package manager?" preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertController *alertMissingLD = [UIAlertController alertControllerWithTitle:@"无法执行 ldrestart" message:@"设备缺少 \"ldRun\" 插件（com.midnightchips.ldrun），无法成功执行 \"ldrestart\"。\n\n要用 \"killall\" 注销，还是打开软件源应用？" preferredStyle:UIAlertControllerStyleAlert];
         UIAlertAction *yesCydiaPkgBtn = [UIAlertAction actionWithTitle:@"Cydia" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
           [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"cydia://url/https://cydia.saurik.com/api/share#?source=https://repo.packix.com/&package=com.midnightchips.ldrun"] options:@{} completionHandler:nil];
         }];
@@ -285,10 +225,10 @@ void run_cmd(char *cmd)
         UIAlertAction *yesInstallerPkgBtn = [UIAlertAction actionWithTitle:@"Installer" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
           [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"installer://show/bundleid=com.midnightchips.ldrun"] options:@{} completionHandler:nil];
         }];
-        UIAlertAction *yesLDBtn1 = [UIAlertAction actionWithTitle:@"Respring" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+        UIAlertAction *yesLDBtn1 = [UIAlertAction actionWithTitle:@"注销" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
           run_cmd("killall -9 SpringBoard");
         }];
-        UIAlertAction *noLDBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+        UIAlertAction *noLDBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
         if ([fileManager fileExistsAtPath:cydiaPath]) {
           [alertMissingLD addAction:yesCydiaPkgBtn];
         }
@@ -310,9 +250,9 @@ void run_cmd(char *cmd)
     }
   } else {
     if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
-      UIAlertController *alertSoftRebootButton1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will REBOOT your device, but you should still retain your jailbreak.\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-      UIAlertAction *noSoftRebootBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-      UIAlertAction *yesSoftRebootBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+      UIAlertController *alertSoftRebootButton1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"即将重启设备，但越狱通常会保留。\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+      UIAlertAction *noSoftRebootBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+      UIAlertAction *yesSoftRebootBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
           run_cmd("launchctl reboot userspace");
       }];
       [alertSoftRebootButton1 addAction:noSoftRebootBtn1];
@@ -327,9 +267,9 @@ void run_cmd(char *cmd)
 - (IBAction)respringButtonPressed {
   long btnControlValue = [[NSUserDefaults standardUserDefaults] integerForKey:@"btnControl"];
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
-    UIAlertController *alertRespringBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will Respring your device. This will stop all apps!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *noRespringBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesRespringBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alertRespringBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"即将注销设备。这会关闭所有应用！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction *noRespringBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesRespringBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       switch (btnControlValue)
       {
          case 0:
@@ -372,12 +312,12 @@ void run_cmd(char *cmd)
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
     UIAlertController *alertSafemodeBtn1;
     if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/lib/libsubstitute.dylib"]){
-      alertSafemodeBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will only respring your device since you have substrate. This will stop all apps!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
+      alertSafemodeBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"你已安装 Substrate，此操作只会注销设备。这会关闭所有应用！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
     } else {
-      alertSafemodeBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This will put your system into Safemode. This will stop all apps!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
+      alertSafemodeBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"即将把系统置入安全模式。这会关闭所有应用！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
     }
-    UIAlertAction *noSafeBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesSafeBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertAction *noSafeBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesSafeBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       run_cmd("touch /var/mobile/Library/Preferences/com.saurik.mobilesubstrate.dat; killall SpringBoard");
     }];
     [alertSafemodeBtn1 addAction:noSafeBtn1];
@@ -392,12 +332,12 @@ void run_cmd(char *cmd)
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
     UIAlertController *alertNonTweakBtn1;
     if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/lib/libsubstitute.dylib"]){
-      alertNonTweakBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"Using this will put it into Non-Substitute Mode (aka Safe Mode)!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
+      alertNonTweakBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"此操作会将系统置入非 Substitute 模式（即安全模式）！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
     } else {
-      alertNonTweakBtn1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"Using this in Safemode will put it into Non-MobileSubstrate Mode. Any other mode will put it into Safemode This will kill all processes!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
+      alertNonTweakBtn1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"在安全模式下使用会把系统置入非 MobileSubstrate 模式；在其他模式下则会进入安全模式。这会终止所有进程！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
     }
-    UIAlertAction *noTweakBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesTweakBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertAction *noTweakBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesTweakBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       run_cmd("killall -SEGV SpringBoard");
     }];
     [alertNonTweakBtn1 addAction:noTweakBtn1];
@@ -410,9 +350,9 @@ void run_cmd(char *cmd)
 
 - (IBAction)refreshCacheButtonPressed {
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
-    UIAlertController *alertRefreshButton1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This refreshes the SpringBoard so you can see your new apps without respringing. This will temporarily freeze your Home Screen (Exit this app after this is complete)!\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *noRefreshBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesRefreshBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alertRefreshButton1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"将刷新主屏幕，让新安装的应用立即显示，无需注销。这会短暂卡住主屏幕（完成后请退出本应用）！\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction *noRefreshBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesRefreshBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
         run_cmd("uicache --all");
     }];
     [alertRefreshButton1 addAction:noRefreshBtn1];
@@ -425,9 +365,9 @@ void run_cmd(char *cmd)
 
 - (IBAction)exitButtonPressed {
   if([[NSUserDefaults standardUserDefaults] boolForKey:@"alertSwitch.enabled"] == YES){
-    UIAlertController *alertExitButton1 = [UIAlertController alertControllerWithTitle:@"Are you sure?" message:@"This only kills PowerApp. Great if you want to save your home button.\n\nContinue?" preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *noExitBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesExitBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alertExitButton1 = [UIAlertController alertControllerWithTitle:@"确定吗？" message:@"只会关闭 PowerApp，想省着点用 Home 键的话很有用。\n\n继续？" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction *noExitBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesExitBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       exit(0);
     }];
     [alertExitButton1 addAction:noExitBtn1];
@@ -445,16 +385,16 @@ void run_cmd(char *cmd)
   switch (btnControlValue)
     {
       case 0:
-        [respringButton setTitle:@"Respring\n(\"killall\")" forState:UIControlStateNormal];
+        [respringButton setTitle:@"注销\n(\"killall\")" forState:UIControlStateNormal];
         break;
       case 1:
-        [respringButton setTitle:@"Respring\n(\"sbreload\")" forState:UIControlStateNormal];
+        [respringButton setTitle:@"注销\n(\"sbreload\")" forState:UIControlStateNormal];
         break;
       case 2:
-        [respringButton setTitle:@"Respring\n(\"ldrestart\")" forState:UIControlStateNormal];
+        [respringButton setTitle:@"注销\n(\"ldrestart\")" forState:UIControlStateNormal];
         break;
       default:
-        [respringButton setTitle:@"Respring" forState:UIControlStateNormal];
+        [respringButton setTitle:@"注销" forState:UIControlStateNormal];
         break;
     }
   // UNTESTED END
@@ -543,67 +483,15 @@ void run_cmd(char *cmd)
   }
 }
 
-- (void) updateCheckWithKeyInfo:(NSString *)leInfo   {
-  NSString *deviceType = [UIDevice currentDevice].model;
-  UIAlertController *alertCheckForUpdate;
-  NSString *alertMessage;
-  
-  if (![receivedDataString isEqual:leInfo] && ![receivedDataString isEqual: @""])
-  {
-    NSFileManager *fileManager = [NSFileManager defaultManager];
-    UIAlertAction *yesCydiaUpdateBtn = [UIAlertAction actionWithTitle:@"Cydia" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
-      [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"cydia://sources"] options:@{} completionHandler:nil];
-    }];
-    UIAlertAction *yesSileoUpdateBtn = [UIAlertAction actionWithTitle:@"Sileo" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
-      [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"sileo:///"] options:@{} completionHandler:nil];
-    }];
-    UIAlertAction *yesZebraUpdateBtn = [UIAlertAction actionWithTitle:@"Zebra" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
-      [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"zbra:///"] options:@{} completionHandler:nil];
-    }];
-    UIAlertAction *yesInstallerUpdateBtn = [UIAlertAction actionWithTitle:@"Installer" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
-      [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"installer:///"] options:@{} completionHandler:nil];
-    }];
-    UIAlertAction *cancelBtn = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil];
-    if ([fileManager fileExistsAtPath:sileoPath] || [fileManager fileExistsAtPath:cydiaPath] || [fileManager fileExistsAtPath:zebraPath] || [fileManager fileExistsAtPath:installerPath]) {
-      alertMessage = [NSString stringWithFormat:@"PowerApp v%@\nAvailable!", receivedDataString];
-    } else {
-      alertMessage = [NSString stringWithFormat:@"PowerApp v%@\nis available but for some reason you don't have Sileo or Cydia.", receivedDataString];
-    }
-    if([deviceType isEqualToString:@"iPad"]) {
-    alertCheckForUpdate = [UIAlertController alertControllerWithTitle:@"New Update Available" message:alertMessage preferredStyle:UIAlertControllerStyleAlert];
-    } else {
-      alertCheckForUpdate = [UIAlertController alertControllerWithTitle:@"New Update Available" message:alertMessage preferredStyle:UIAlertControllerStyleActionSheet];
-    }
-    
-    if ([fileManager fileExistsAtPath:cydiaPath]) {
-      [alertCheckForUpdate addAction:yesCydiaUpdateBtn];
-    }
-    if ([fileManager fileExistsAtPath:sileoPath]) {
-      [alertCheckForUpdate addAction:yesSileoUpdateBtn];
-    }
-    if ([fileManager fileExistsAtPath:zebraPath]) {
-      [alertCheckForUpdate addAction:yesZebraUpdateBtn];
-    }
-    if ([fileManager fileExistsAtPath:installerPath]) {
-      [alertCheckForUpdate addAction:yesInstallerUpdateBtn];
-    }
-    [alertCheckForUpdate addAction:cancelBtn];
-
-    dispatch_async(dispatch_get_main_queue(), ^{
-      [self presentViewController:alertCheckForUpdate animated:YES completion:nil];
-    });
-  }
-}
-
 - (void) ldRunCheck {
   if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/bin/ldRun"]){
     setuid(0);
     setgid(0);
     run_cmd("ldRun");
   } else {
-    UIAlertController *alertMissingLD = [UIAlertController alertControllerWithTitle:@"Unable to ldrestart" message:@"Your device is missing the \"ldRun\" package (com.midnightchips.ldrun) to run \"ldrestart\" successfully.\n\nChange Respring setting to the \"killall\" option and respring?" preferredStyle:UIAlertControllerStyleAlert];
-    UIAlertAction *noLDBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-    UIAlertAction *yesLDBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertController *alertMissingLD = [UIAlertController alertControllerWithTitle:@"无法执行 ldrestart" message:@"设备缺少 \"ldRun\" 插件（com.midnightchips.ldrun），无法成功执行 \"ldrestart\"。\n\n要把注销方式改为 \"killall\" 并立即注销吗？" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertAction *noLDBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *yesLDBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       NSUserDefaults *preferences = [NSUserDefaults standardUserDefaults];
       [preferences setInteger:0 forKey:@"btnControl"];
       [preferences synchronize];
@@ -623,7 +511,7 @@ void run_cmd(char *cmd)
     run_cmd("ldRun");
   } else {
     NSFileManager *fileManager = [NSFileManager defaultManager];
-    UIAlertController *alertMissingLD = [UIAlertController alertControllerWithTitle:@"Unable to ldrestart" message:@"Your device is missing the \"ldRun\" package (com.midnightchips.ldrun) to run \"ldrestart\" successfully.\n\nRespring with \"killall\" or open a package manager?" preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *alertMissingLD = [UIAlertController alertControllerWithTitle:@"无法执行 ldrestart" message:@"设备缺少 \"ldRun\" 插件（com.midnightchips.ldrun），无法成功执行 \"ldrestart\"。\n\n要用 \"killall\" 注销，还是打开软件源应用？" preferredStyle:UIAlertControllerStyleAlert];
     UIAlertAction *yesCydiaPkgBtn = [UIAlertAction actionWithTitle:@"Cydia" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"cydia://url/https://cydia.saurik.com/api/share#?source=https://repo.packix.com/&package=com.midnightchips.ldrun"] options:@{} completionHandler:nil];
     }];
@@ -636,10 +524,10 @@ void run_cmd(char *cmd)
     UIAlertAction *yesInstallerPkgBtn = [UIAlertAction actionWithTitle:@"Installer" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       [[UIApplication sharedApplication] openURL:[NSURL URLWithString: @"installer://show/bundleid=com.midnightchips.ldrun"] options:@{} completionHandler:nil];
     }];
-    UIAlertAction *yesLDBtn1 = [UIAlertAction actionWithTitle:@"Respring" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+    UIAlertAction *yesLDBtn1 = [UIAlertAction actionWithTitle:@"注销" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
       run_cmd("killall -9 SpringBoard");
     }];
-    UIAlertAction *noLDBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+    UIAlertAction *noLDBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
     if ([fileManager fileExistsAtPath:cydiaPath]) {
       [alertMissingLD addAction:yesCydiaPkgBtn];
     }
@@ -664,10 +552,10 @@ void run_cmd(char *cmd)
   if ([[NSFileManager defaultManager] fileExistsAtPath:@"/usr/bin/sbreload"]){
     run_cmd("sbreload");
   } else {
-    alertMissingSBRELOAD = [UIAlertController alertControllerWithTitle:@"Unable to sbreload" message:@"Your device is missing the \"sbreload\" command to run successfully.\n\nChange Respring setting to the \"killall\" option and respring?" preferredStyle:UIAlertControllerStyleAlert];
+    alertMissingSBRELOAD = [UIAlertController alertControllerWithTitle:@"无法执行 sbreload" message:@"设备缺少 \"sbreload\" 命令，无法成功执行。\n\n要把注销方式改为 \"killall\" 并立即注销吗？" preferredStyle:UIAlertControllerStyleAlert];
   }
-  UIAlertAction *noSBBtn1 = [UIAlertAction actionWithTitle:@"No" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
-  UIAlertAction *yesSBBtn1 = [UIAlertAction actionWithTitle:@"Yes" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
+  UIAlertAction *noSBBtn1 = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {}];
+  UIAlertAction *yesSBBtn1 = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * action) {
     NSUserDefaults *preferences = [NSUserDefaults standardUserDefaults];
     [preferences setInteger:0 forKey:@"btnControl"];
     [preferences synchronize];

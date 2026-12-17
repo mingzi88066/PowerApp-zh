@@ -22,8 +22,6 @@
   UIColor *customRedBorderColor;
   UIColor *customGreenBorderColor;
   UIColor *customBlueBorderColor;
-  NSString *receivedDataString;
-  NSString *keyInfo;
 }
 
 @property (nonatomic) IBOutlet UINavigationBar *navBar;
@@ -37,12 +35,15 @@
 @property (nonatomic) IBOutlet UIButton *uicButton;
 @property (nonatomic) IBOutlet UIButton *exitButton;
 
-- (void) showInfo;
+@property (nonatomic, strong) UINavigationController *settingsViewController;
+@property (nonatomic, strong) UINavigationController *changelogViewController;
+
 - (void) colorMe;
 - (void) ldRunCheck;
 - (void) ldRunButtonCheck;
 - (void) sbreloadCheck;
-- (void) updateCheckWithKeyInfo:(NSString *)leInfo;
+- (IBAction)changelogButtonPressed;
+- (IBAction)settingsButtonPressed;
 - (IBAction)rebootButtonPressed;
 - (IBAction)shutdownButtonPressed;
 - (IBAction)softRebootButtonPressed;
